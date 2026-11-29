@@ -1,6 +1,6 @@
 <?php
 
-use App\Core\Database;
+use App\Models\Usuario;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -10,17 +10,17 @@ $dotenv->load();
 
 $config = require __DIR__ . '/../config/database.php';
 
-$db = Database::getConnection();
+$usuario = new Usuario();
 
-$sql = "SELECT * FROM USUARIOS"; // Escribe la consulta SQL
+$resultado = $usuario->obtenerPorEmail(
+    'administrador@gmail.com'
+);
 
-$stmt = $db->query($sql);
-
-$usuarios = $stmt->fetchAll(); // Recupera todos los resultados
-
-echo '<pre>';
-print_r($usuarios);
-echo '</pre>';
+if ($resultado !== false) {
+    echo $resultado['nombre'];
+} else {
+    echo 'Usuario no encontrado';
+}
 
 ?>
 
@@ -54,15 +54,6 @@ echo '</pre>';
             Comenzar
         </button>
 
-        <div class="mt-6 text-left text-sm text-slate-600">
-            
-            <p>Aplicación: <?= $_ENV['APP_NAME'] ?></p>
-            <p>Base de datos: <?= $_ENV['DB_DATABASE'] ?></p>
-            <p>Servidor: <?= $_ENV['DB_HOST'] ?></p>
-            <p>Puerto: <?= $_ENV['DB_PORT'] ?></p>
-            <p>Codificación: <?= $_ENV['DB_CHARSET'] ?></p>
-            
-        </div>
     </div>
 </body>
 
