@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Usuario;
+use App\Models\User;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -10,9 +10,9 @@ $dotenv->load();
 
 $config = require __DIR__ . '/../config/database.php';
 
-$usuario = new Usuario();
+$usuario = new User();
 
-$resultado = $usuario->obtenerPorEmail(
+$resultado = $usuario->getUserByEmail(
     'administrador@gmail.com'
 );
 

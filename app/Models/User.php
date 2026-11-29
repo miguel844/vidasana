@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Core\Database;
 use PDO;
 
-class Usuario
+class User
 {
     private PDO $db;
 
@@ -14,7 +14,7 @@ class Usuario
         $this->db = Database::getConnection();
     }
 
-    public function obtenerTodos(): array
+    public function getAllUsers(): array
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS";
 
@@ -23,7 +23,7 @@ class Usuario
         return $stmt->fetchAll();
     }
 
-    public function obtenerPorId(int $id): array|false
+    public function getUserById(int $id): array|false
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS WHERE id_usuario=:id";
 
@@ -36,7 +36,7 @@ class Usuario
         return $stmt->fetch();
     }
 
-    public function obtenerPorEmail(string $email): array|false
+    public function getUserByEmail(string $email): array|false
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo,password_hash FROM USUARIOS WHERE email=:email";
 
