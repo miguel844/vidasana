@@ -3,7 +3,8 @@
     "description": "Aplicación web de gestión nutricional",
     "type": "project",
     "require": {
-        "php": ">=8.3"
+        "php": ">=8.3",
+        "vlucas/phpdotenv": "^5.8"
     },
     "autoload": {
         "psr-4": {

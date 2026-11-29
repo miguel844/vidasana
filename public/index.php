@@ -1,6 +1,26 @@
 <?php
 
+use App\Core\Database;
+
 require_once __DIR__ . '/../vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+
+$dotenv->load();
+
+$config = require __DIR__ . '/../config/database.php';
+
+$db = Database::getConnection();
+
+$sql = "SELECT * FROM USUARIOS"; // Escribe la consulta SQL
+
+$stmt = $db->query($sql);
+
+$usuarios = $stmt->fetchAll(); // Recupera todos los resultados
+
+echo '<pre>';
+print_r($usuarios);
+echo '</pre>';
 
 ?>
 
@@ -10,7 +30,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+        content="width=device-width, initial-scale=1.0">
 
     <title>VidaSana</title>
 
@@ -30,12 +50,20 @@ require_once __DIR__ . '/../vendor/autoload.php';
         </p>
 
         <button class="bg-primary text-white px-6 py-3 mt-6
-                       rounded-lg hover:bg-primary/90 transition">
+            rounded-lg hover:bg-primary/90 transition">
             Comenzar
         </button>
 
+        <div class="mt-6 text-left text-sm text-slate-600">
+            
+            <p>Aplicación: <?= $_ENV['APP_NAME'] ?></p>
+            <p>Base de datos: <?= $_ENV['DB_DATABASE'] ?></p>
+            <p>Servidor: <?= $_ENV['DB_HOST'] ?></p>
+            <p>Puerto: <?= $_ENV['DB_PORT'] ?></p>
+            <p>Codificación: <?= $_ENV['DB_CHARSET'] ?></p>
+            
+        </div>
     </div>
-
 </body>
 
 </html>
