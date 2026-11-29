@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@source "../../app/Views";
+@source "../../public";
+
+@theme {
+    --color-primary: #2db393;
+}
