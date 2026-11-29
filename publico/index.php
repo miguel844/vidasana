@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use Aplicacion\Modelos\Usuario;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -8,12 +8,10 @@ $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
 
 $dotenv->load();
 
-$config = require __DIR__ . '/../config/database.php';
+$usuario = new Usuario();
 
-$usuario = new User();
-
-$resultado = $usuario->getUserByEmail(
-    'administrador@gmail.com'
+$resultado = $usuario->obtenerUsuariosPorEmail(
+    'nutricionista2@gmail.com'
 );
 
 if ($resultado !== false) {

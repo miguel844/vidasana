@@ -1,20 +1,20 @@
 <?php
 
-namespace App\Models;
+namespace Aplicacion\Modelos;
 
-use App\Core\Database;
+use Aplicacion\Nucleo\BaseDatos;
 use PDO;
 
-class User
+class Usuario
 {
     private PDO $db;
 
     public function __construct()
     {
-        $this->db = Database::getConnection();
+        $this->db = BaseDatos::conectar();
     }
 
-    public function getAllUsers(): array
+    public function obtenerUsuarios(): array
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS";
 
@@ -23,7 +23,7 @@ class User
         return $stmt->fetchAll();
     }
 
-    public function getUserById(int $id): array|false
+    public function obtenerUsuariosPorId(int $id): array|false
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS WHERE id_usuario=:id";
 
@@ -36,7 +36,7 @@ class User
         return $stmt->fetch();
     }
 
-    public function getUserByEmail(string $email): array|false
+    public function obtenerUsuariosPorEmail(string $email): array|false
     {
         $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo,password_hash FROM USUARIOS WHERE email=:email";
 

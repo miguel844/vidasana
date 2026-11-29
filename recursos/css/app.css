@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-@source "../../app/Views";
-@source "../../public";
+@source "../../aplicacion/Vistas";
+@source "../../publico";
 
 @theme {
     --color-primary: #2db393;

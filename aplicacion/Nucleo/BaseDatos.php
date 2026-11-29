@@ -1,25 +1,25 @@
 <?php
 
-namespace App\Core;
+namespace Aplicacion\Nucleo;
 
 use PDO;
 
-class Database
+class BaseDatos
 {
 
-    private static ?PDO $connection = null;
+    private static ?PDO $conexion = null;
 
-    public static function getConnection(): PDO
+    public static function conectar(): PDO
     {
-        if (self::$connection === null) {
-            $config = require __DIR__ . '/../../config/database.php';
+        if (self::$conexion === null) {
+            $config = require __DIR__ . '/../../config/baseDatos.php';
 
             $dsn = "mysql:host={$config['host']};"
                 . "port={$config['port']};"
                 . "dbname={$config['database']};"
                 . "charset={$config['charset']}";
 
-            self::$connection = new PDO(
+            self::$conexion = new PDO(
                 $dsn,
                 $config['username'],
                 $config['password'],
@@ -31,6 +31,6 @@ class Database
             );
         }
 
-        return self::$connection;
+        return self::$conexion;
     }
 }

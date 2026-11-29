@@ -11,8 +11,8 @@
     "tailwindcss": "^4.3.5"
   },
   "scripts": {
-    "dev": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --watch",
-    "build": "tailwindcss -i ./resources/css/app.css -o ./public/css/app.css --minify"
-  }
+    "dev": "tailwindcss -i ./recursos/css/app.css -o ./publico/css/app.css --watch",
+    "build": "tailwindcss -i ./recursos/css/app.css -o ./publico/css/app.css --minify"
+}
   
 }
