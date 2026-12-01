@@ -11,15 +11,15 @@ $dotenv->load();
 $usuario = new Usuario();
 
 $resultado = $usuario->obtenerUsuariosPorEmail(
-    'nutricionista2@gmail.com'
+    'nutricionista1@gmail.com'
 );
-
+/*
 if ($resultado !== false) {
     echo $resultado['nombre'];
 } else {
     echo 'Usuario no encontrado';
 }
-
+*/
 ?>
 
 <!DOCTYPE html>
@@ -35,9 +35,9 @@ if ($resultado !== false) {
     <link rel="stylesheet" href="./css/app.css">
 </head>
 
-<body class="min-h-screen bg-slate-100 flex items-center justify-center">
+<body class="min-h-screen bg-background-primary flex items-center justify-center">
 
-    <div class="bg-white p-10 rounded-2xl shadow-lg text-center">
+    <div class="bg-background-secondary p-10 rounded-2xl shadow-lg text-center">
 
         <h1 class="text-4xl font-bold text-primary">
             VidaSana
@@ -47,10 +47,41 @@ if ($resultado !== false) {
             Aplicación de gestión nutricional
         </p>
 
-        <button class="bg-primary text-white px-6 py-3 mt-6
-            rounded-lg hover:bg-primary/90 transition">
-            Comenzar
-        </button>
+        <form action="index.php" method="post" class=" flex flex-col gap-5">
+
+            <div>
+                <label for="email" class="block mb-2 font-medium">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="ejemplo@ejemplo.com"
+                    class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
+            </div>
+
+            <div>
+                <label for="password" class="block mb-2 font-medium">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Contraseña"
+                    class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
+            </div>
+
+            <button class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/75 transition">
+                Iniciar sesion
+            </button>
+
+        </form>
+
+
 
     </div>
 </body>

@@ -5,4 +5,8 @@
 
 @theme {
     --color-primary: #2db393;
+    
+    --color-background-primary: #f1f5f9;
+    --color-background-secondary: #ffffff;
+    
 }
