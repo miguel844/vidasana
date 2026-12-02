@@ -1,13 +1,17 @@
 <?php
 
-use Aplicacion\Controladores\UsuarioControlador;
+use Aplicacion\Nucleo\Enrutador;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
 $dotenv = Dotenv\Dotenv::createImmutable(dirname(__DIR__));
-
 $dotenv->load();
 
-$controlador = new UsuarioControlador();
+// Crear el enrutador
+$enrutador = new Enrutador();
 
-$controlador->listar();
+// Registrar las rutas
+require __DIR__ . '/../rutas/web.php';
+
+// Ejecutar una ruta de prueba
+$enrutador->ejecutar('GET', '/usuarios');
