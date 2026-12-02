@@ -22,6 +22,7 @@ $ruta = $_SERVER['REQUEST_URI'];
 // Obtener y normalizar el directorio base
 $base = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
 $base = rtrim($base, '/');
+define('URL_BASE', $base);
 
 // Eliminar el directorio base de la ruta
 if ($base !== '' && ($ruta === $base || str_starts_with($ruta, $base . '/'))) {

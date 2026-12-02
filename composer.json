@@ -9,6 +9,9 @@
     "autoload": {
         "psr-4": {
             "Aplicacion\\": "aplicacion/"
-        }
+        },
+    "files": [
+        "aplicacion/Nucleo/funciones.php"
+    ]
     }
 }

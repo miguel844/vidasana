@@ -2,11 +2,11 @@
 
     <nav class="flex flex-col gap-4">
 
-        <a href="#">Panel</a>
+        <a href="<?= htmlspecialchars(url('/')) ?>">Panel</a>
 
-        <a href="#">Usuarios</a>
-
-        <a href="#">Pacientes</a>
+        <a href="<?= htmlspecialchars(url('/usuarios')) ?>">Usuarios</a>
+        
+        <a href="<?= htmlspecialchars(url('/pacientes')) ?>">Pacientes</a>
 
         <a href="#">Nutricionistas</a>
 

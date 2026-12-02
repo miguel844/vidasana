@@ -10,7 +10,7 @@
 
     <title><?= htmlspecialchars($titulo) ?> | VidaSana</title>
 
-    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="<?= htmlspecialchars(recurso('css/app.css')) ?>">
 </head>
 
 <body class="min-h-screen flex flex-col bg-gray-100">
