@@ -13,27 +13,27 @@ $enrutador = new Enrutador();
 // Registrar las rutas
 require __DIR__ . '/../rutas/web.php';
 
-// 1. Obtener el método HTTP
+// Obtener el método HTTP
 $metodo = $_SERVER['REQUEST_METHOD'];
 
-// 2. Obtener la ruta sin parámetros de consulta
+// Obtener la ruta sin parámetros de consulta
 $ruta = $_SERVER['REQUEST_URI'];
 
-// 3. Obtener y normalizar el directorio base
+// Obtener y normalizar el directorio base
 $base = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
 $base = rtrim($base, '/');
 
-// 4. Eliminar el directorio base de la ruta
+// Eliminar el directorio base de la ruta
 if ($base !== '' && ($ruta === $base || str_starts_with($ruta, $base . '/'))) {
     $ruta = substr($ruta, strlen($base));
 }
 
-// 5. Normalizar la ruta solicitada
+// Normalizar la ruta solicitada
 $ruta = rtrim($ruta, '/');
 
 if ($ruta === '') {
     $ruta = '/';
 }
 
-// 6. Ejecutar el enrutador
-$enrutador->ejecutar('GET', '/usuarios');
+// Ejecutar el enrutador
+$enrutador->ejecutar($metodo, $ruta);
