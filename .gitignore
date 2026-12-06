@@ -7,6 +7,9 @@
 # Variables de entorno
 .env
 
+# Credenciales de la base de datos
+/baseDatos/permisos.sql
+
 # Archivos de registro
 *.log
 
