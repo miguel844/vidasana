@@ -391,6 +391,9 @@
   .text-primary {
     color: var(--color-primary);
   }
+  .text-red-400 {
+    color: var(--color-red-400);
+  }
   .text-red-500 {
     color: var(--color-red-500);
   }
@@ -434,6 +437,14 @@
     .hover\:bg-primary:hover {
       background-color: var(--color-primary);
     }
+    .hover\:bg-primary\/25:hover {
+      background-color: color-mix(in srgb, #2db393 25%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-primary\/25:hover {
+        background-color: color-mix(in oklab, var(--color-primary) 25%, transparent);
+      }
+    }
     .hover\:bg-primary\/75:hover {
       background-color: color-mix(in srgb, #2db393 75%, transparent);
     }
@@ -441,6 +452,9 @@
       .hover\:bg-primary\/75:hover {
         background-color: color-mix(in oklab, var(--color-primary) 75%, transparent);
       }
+    }
+    .hover\:bg-red-400:hover {
+      background-color: var(--color-red-400);
     }
     .hover\:bg-red-500:hover {
       background-color: var(--color-red-500);

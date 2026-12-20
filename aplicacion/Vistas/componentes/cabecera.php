@@ -23,7 +23,7 @@
                     type="submit"
                     title="Cerrar sesión"
                     aria-label="Cerrar sesión"
-                    class="text-red-500 cursor-pointer rounded-md p-1 hover:bg-red-500 hover:text-white transition">
+                    class="text-red-500 cursor-pointer rounded-md p-1 hover:bg-red-400 hover:text-white transition">
                     <i data-lucide="log-out" class="w-5 h-5"></i>
                 </button>
 
