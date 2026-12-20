@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 use Aplicacion\Nucleo\Enrutador;
 
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -17,7 +19,7 @@ require __DIR__ . '/../rutas/web.php';
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 // Obtener la ruta sin parámetros de consulta
-$ruta = $_SERVER['REQUEST_URI'];
+$ruta = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 // Obtener y normalizar el directorio base
 $base = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));

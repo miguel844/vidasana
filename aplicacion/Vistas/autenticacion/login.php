@@ -1,16 +1,19 @@
 <div class="bg-background-secondary p-10 rounded-2xl shadow-lg text-center">
 
-    <h1 class="text-4xl font-bold text-primary">
-        VidaSana
-    </h1>
+    <div class="flex items-center justify-center">
+        <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">
+        <h1 class="text-4xl font-bold text-primary ml-2">
+            VidaSana
+        </h1>
+    </div
 
-    <p class="text-slate-500 mt-3">
-        Aplicación de gestión nutricional
+        <p class="text-slate-500 mt-3">
+    Aplicación de gestión nutricional
     </p>
 
     <form action="<?= htmlspecialchars(url('/login')) ?>"
-          method="POST"
-          class="flex flex-col gap-5 mt-6">
+        method="POST"
+        class="flex flex-col gap-5 mt-6">
 
         <div>
             <label for="email" class="block mb-2 font-medium">

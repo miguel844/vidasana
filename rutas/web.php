@@ -2,6 +2,7 @@
 
 use Aplicacion\Controladores\UsuarioControlador;
 use Aplicacion\Controladores\AutenticacionControlador;
+use Aplicacion\Controladores\PanelControlador;
 
 // Página iniccial
 $enrutador->get('/', [
@@ -19,6 +20,18 @@ $enrutador->get('/login', [
 $enrutador->post('/login', [
     AutenticacionControlador::class,
     'iniciarSesion'
+]);
+
+// Cerrar sesión
+$enrutador->post('/logout', [
+    AutenticacionControlador::class,
+    'cerrarSesion'
+]);
+
+// Panel principal
+$enrutador->get('/panel', [
+    PanelControlador::class,
+    'index'
 ]);
 
 // Listado de usuarios

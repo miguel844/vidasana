@@ -7,7 +7,7 @@ use Aplicacion\Modelos\Usuario;
 
 class AutenticacionControlador extends Controlador
 {
-    // 
+    // Método para la vista del login
     public function mostrarLogin(): void
     {
         $this->vista('autenticacion/login', [
@@ -15,7 +15,7 @@ class AutenticacionControlador extends Controlador
         ], 'publica');
     }
 
-    //
+    // Método para validar e iniciar sesion
     public function iniciarSesion(): void
     {
         // 1. Recuperar los datos
@@ -66,7 +66,30 @@ class AutenticacionControlador extends Controlador
             return;
         }
 
-        // 9. Comprobación temporal
-        echo 'Credenciales correctas';
+        // 9. Regenerar el identificador de sesión
+        session_regenerate_id(true);
+
+        // 10. Almacenar los datos del usuario en la sesión
+        $_SESSION['usuario'] = [
+            'id_usuario' => $usuario['id_usuario'],
+            'id_rol' => $usuario['id_rol'],
+            'nombre' => $usuario['nombre'],
+            'apellidos' => $usuario['apellidos'],
+            'email' => $usuario['email']
+        ];
+
+        // 11. Comprobación temporal
+        $this->redirigir('/panel');
+    }
+
+    // Método que se usa para cerrar sesion
+    public function cerrarSesion(): void
+    {
+        // 1. Eliminar las variables de la sesión
+        session_unset();
+        // 2. Destruir la sesión
+        session_destroy();
+        // 3. Redirigir al formulario de inicio de sesión
+        $this->redirigir('/login');
     }
 }

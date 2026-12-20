@@ -1,11 +1,38 @@
-<header class="bg-white px-6 py-4 flex justify-between items-center">
+<header class="bg-white px-4 py-4 flex justify-between items-center">
 
-    <h1 class="text-2xl font-bold text-primary">
-        VidaSana
-    </h1>
-
-    <div>
-        Usuario conectado
+    <div class="flex items-center">
+        <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">
+        <h1 class="text-4xl font-bold text-primary mx-2">
+            VidaSana
+        </h1>
     </div>
+
+    <?php if (isset($_SESSION['usuario'])): ?>
+
+        <?php $datosUsuario = $_SESSION['usuario']; ?>
+
+        <form action="<?= htmlspecialchars(url('/logout')) ?>" method="POST">
+
+            <div class="flex items-center gap-2">
+
+                <span>
+                    <?= htmlspecialchars($datosUsuario['nombre'] . ' ' . $datosUsuario['apellidos']) ?>
+                </span>
+
+                <button
+                    type="submit"
+                    title="Cerrar sesión"
+                    aria-label="Cerrar sesión"
+                    class="text-red-500 cursor-pointer rounded-md p-1 hover:bg-red-500 hover:text-white transition">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                </button>
+
+            </div>
+
+        </form>
+
+    <?php endif; ?>
+
+
 
 </header>

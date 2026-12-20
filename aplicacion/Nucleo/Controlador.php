@@ -34,4 +34,12 @@ abstract class Controlador
         }
         require $rutaPlantilla;
     }
+
+    protected function redirigir(string $ruta): void
+    {
+        // 1. Enviar la cabecera de redirección
+        header('Location: ' . url($ruta));
+        // 2. Detener la ejecución del script
+        exit;
+    }
 }
