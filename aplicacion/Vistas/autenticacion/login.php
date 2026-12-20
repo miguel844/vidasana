@@ -27,6 +27,9 @@
                 placeholder="ejemplo@ejemplo.com"
                 autocomplete="username"
                 required
+
+                value="administrador@gmail.com"
+                
                 class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 
@@ -42,6 +45,9 @@
                 placeholder="Contraseña"
                 autocomplete="current-password"
                 required
+
+                value="VidaSana123!"
+
                 class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 
