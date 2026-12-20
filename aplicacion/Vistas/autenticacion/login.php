@@ -1,4 +1,4 @@
-<div class="bg-background-secondary p-10 rounded-2xl shadow-lg text-center">
+<div class="md:w-md w-xs bg-background-secondary p-10 rounded-2xl shadow-lg text-center">
 
     <div class="flex items-center justify-center">
         <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">

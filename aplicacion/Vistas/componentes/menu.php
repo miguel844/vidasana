@@ -1,4 +1,4 @@
-<aside class="w-64 bg-white p-4">
+<aside class="hidden md:flex w-64 bg-white p-4">
 
     <nav class="flex flex-col gap-1">
 

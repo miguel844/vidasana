@@ -15,7 +15,7 @@
 
             <div class="flex items-center gap-2">
 
-                <span>
+                <span class="hidden md:flex">
                     <?= htmlspecialchars($datosUsuario['nombre'] . ' ' . $datosUsuario['apellidos']) ?>
                 </span>
 

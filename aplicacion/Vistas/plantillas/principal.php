@@ -42,6 +42,7 @@
 
     <!-- 3. Cargar componente pie -->
     <?php require __DIR__ . '/../componentes/pie.php'; ?>
+    <?php require __DIR__ . '/../componentes/menuMovil.php'; ?>
 
 </body>
 
