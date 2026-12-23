@@ -18,7 +18,7 @@
     <link rel="manifest" href="/site.webmanifest">
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-gray-100">
+<body class="min-h-screen flex items-center justify-center bg-fondo-primario text-texto-principal">
     <?= $contenido ?>
 </body>
 

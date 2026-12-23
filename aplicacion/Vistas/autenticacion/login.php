@@ -1,8 +1,8 @@
-<div class="md:w-md w-xs bg-background-secondary p-10 rounded-2xl shadow-lg text-center">
+<div class="md:w-md w-xs bg-fondo-secundario p-10 rounded-2xl text-center border border-borde">
 
     <div class="flex items-center justify-center">
         <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">
-        <h1 class="text-4xl font-bold text-primary ml-2">
+        <h1 class="text-4xl font-bold text-principal ml-2">
             VidaSana
         </h1>
     </div
@@ -30,7 +30,7 @@
 
                 value="administrador@gmail.com"
                 
-                class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
+                class="w-full rounded-md border border-borde bg-fondo-primario/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 
         <div>
@@ -48,12 +48,12 @@
 
                 value="VidaSana123!"
 
-                class="w-full rounded-md border border-border bg-background-primary/50 px-4 py-3 focus:outline-none focus:ring">
+                class="w-full rounded-md border border-borde bg-fondo-primario/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 
         <button
             type="submit"
-            class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary/75 transition">
+            class="bg-principal font-bold text-texto-invertido px-6 py-3 rounded-lg hover:bg-primary/75 transition cursor-pointer hover:bg-principal-claro">
             Iniciar sesión
         </button>
 

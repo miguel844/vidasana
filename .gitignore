@@ -16,3 +16,6 @@
 # Archivos del sistema
 .DS_Store
 Thumbs.db
+
+# Carpeta con imagenes de ejemplos
+/a_ideas/

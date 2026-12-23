@@ -1,14 +1,35 @@
 @import "tailwindcss";
+@import "./theme.css";
 
 @source "../../aplicacion/Vistas";
 @source "../../publico";
 
 @theme {
-    --color-primary: #2db393;
+
+    /* MARCA */
+    --color-principal: var(--color-principal);
+    --color-principal-oscuro: var(--color-principal-oscuro);
+    --color-principal-claro: var(--color-principal-claro);
+    --color-principal-muy-claro: var(--color-principal-muy-claro);
     
-    --color-background-primary: #f1f5f9;
-    --color-background-secondary: #ffffff;
+    /* TEXTO */
+    --color-texto-principal: var(--color-texto-principal);
+    --color-texto-muted: var(--color-texto-muted);
+    --color-texto-invertido: var(--color-texto-invertido);
     
-    --color-text-primary: #000000;
-    --color-text-secondary: #999999;
+    /* FONDO */
+    --color-fondo-primario: var(--color-fondo-primario);
+    --color-fondo-secundario: var(--color-fondo-secundario);
+    --color-fondo-superficie: var(--color-fondo-superficie);
+    
+    /* BORDE */
+    --color-borde: var(--color-borde);
+
+
+
+    /* ESTADO */
+    --color-success: var(--color-success);
+    --color-warning: var(--color-warning);
+    --color-danger: var(--color-danger);
+    --color-info: var(--color-info);
 }

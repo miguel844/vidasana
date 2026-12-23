@@ -5,10 +5,10 @@
 <table>
     <thead>
         <tr>
-            <th class="px-8 py-2 bg-primary text-white">ID</th>
-            <th class="px-8 py-2 bg-primary text-white">Nombre</th>
-            <th class="px-8 py-2 bg-primary text-white">Apellidos</th>
-            <th class="px-8 py-2 bg-primary text-white">Estado</th>
+            <th class="px-8 py-2 bg-principal text-texto-invertido">ID</th>
+            <th class="px-8 py-2 bg-principal text-texto-invertido">Nombre</th>
+            <th class="px-8 py-2 bg-principal text-texto-invertido">Apellidos</th>
+            <th class="px-8 py-2 bg-principal text-texto-invertido">Estado</th>
         </tr>
     </thead>
 

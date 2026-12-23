@@ -22,8 +22,8 @@
     <script src="<?= htmlspecialchars(recurso('js/iconos.js')) ?>" defer></script>
 </head>
 
-<body class="bg-background-primary">
-    <div class="min-h-screen container mx-auto flex flex-col px-2 bg-background-secondary shadow-lg">
+<body class="bg-fondo-primario text-texto-principal dark">
+    <div class="min-h-screen container mx-auto flex flex-col px-2 bg-fondo-secundario border-x border-borde">
 
         <!-- 1. Cargar componente cabecera -->
         <?php require __DIR__ . '/../componentes/cabecera.php'; ?>
@@ -33,7 +33,7 @@
             <!-- 2. Cargar componente menú -->
             <?php require __DIR__ . '/../componentes/menu.php'; ?>
 
-            <main class="flex-1 p-8 bg-background-primary rounded-xl">
+            <main class="flex-1 p-8 bg-fondo-primario rounded-xl border border-borde">
 
                 <?= $contenido ?>
 

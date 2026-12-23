@@ -2,13 +2,15 @@
     Panel principal
 </h1>
 
-<div class="bg-background-secondary p-6 rounded-xl shadow">
+<div class="bg-fondo-secundario p-6 rounded-xl border border-borde">
+    <?php if (isset($_SESSION['usuario'])): ?>
 
-    <h2 class="text-2xl font-semibold text-primary mb-3">
-        Bienvenido a VidaSana
-    </h2>
-
-    <p class="text-slate-500">
+        <?php $datosUsuario = $_SESSION['usuario']; ?>
+        <h2 class="text-2xl font-semibold text-principal mb-3">
+            Bienvenido <?= htmlspecialchars($datosUsuario['nombre']) ?>
+        </h2>
+    <?php endif; ?>
+    <p class="text-texto-muted">
         Desde este panel podrás acceder a las diferentes
         funcionalidades de la aplicación de gestión nutricional.
     </p>
