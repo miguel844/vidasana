@@ -1,4 +1,4 @@
-<header class="bg-white px-4 py-4 flex justify-between items-center">
+<header class="bg-background-secondary px-4 py-4 flex justify-between items-center">
 
     <div class="flex items-center">
         <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">
@@ -15,15 +15,25 @@
 
             <div class="flex items-center gap-2">
 
-                <span class="hidden md:flex">
-                    <?= htmlspecialchars($datosUsuario['nombre'] . ' ' . $datosUsuario['apellidos']) ?>
+                <button
+                    type="submit"
+                    title="Modo oscúro"
+                    aria-label="Modo oscúro"
+                    class="cursor-pointer transition">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+
+                <span class="hidden md:flex px-2 border-x border-text-secondary">
+                    <?= htmlspecialchars($datosUsuario['nombre']) ?>
+                    <br>
+                    <?= htmlspecialchars($datosUsuario['apellidos']) ?>
                 </span>
 
                 <button
                     type="submit"
                     title="Cerrar sesión"
                     aria-label="Cerrar sesión"
-                    class="text-red-500 cursor-pointer rounded-md p-1 hover:bg-red-400 hover:text-white transition">
+                    class="text-red-500 cursor-pointer rounded-xs hover:bg-red-400 hover:text-white transition">
                     <i data-lucide="log-out" class="w-5 h-5"></i>
                 </button>
 

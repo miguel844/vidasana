@@ -22,28 +22,29 @@
     <script src="<?= htmlspecialchars(recurso('js/iconos.js')) ?>" defer></script>
 </head>
 
-<body class="min-h-screen flex flex-col bg-gray-100">
+<body class="bg-background-primary">
+    <div class="min-h-screen container mx-auto flex flex-col px-2 bg-background-secondary shadow-lg">
 
-    <!-- 1. Cargar componente cabecera -->
-    <?php require __DIR__ . '/../componentes/cabecera.php'; ?>
+        <!-- 1. Cargar componente cabecera -->
+        <?php require __DIR__ . '/../componentes/cabecera.php'; ?>
 
-    <div class="flex flex-1">
+        <div class="flex flex-1">
 
-        <!-- 2. Cargar componente menú -->
-        <?php require __DIR__ . '/../componentes/menu.php'; ?>
+            <!-- 2. Cargar componente menú -->
+            <?php require __DIR__ . '/../componentes/menu.php'; ?>
 
-        <main class="flex-1 p-8">
+            <main class="flex-1 p-8 bg-background-primary rounded-xl">
 
-            <?= $contenido ?>
+                <?= $contenido ?>
 
-        </main>
+            </main>
 
+        </div>
+
+        <!-- 3. Cargar componente pie -->
+        <?php require __DIR__ . '/../componentes/pie.php'; ?>
+        <?php require __DIR__ . '/../componentes/menuMovil.php'; ?>
     </div>
-
-    <!-- 3. Cargar componente pie -->
-    <?php require __DIR__ . '/../componentes/pie.php'; ?>
-    <?php require __DIR__ . '/../componentes/menuMovil.php'; ?>
-
 </body>
 
 </html>

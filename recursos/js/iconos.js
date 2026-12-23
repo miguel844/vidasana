@@ -6,7 +6,9 @@ import {
     CalendarDays,
     BookOpenText,
     Apple,
-    LogOut
+    LogOut,
+    Sun,
+    Moon
 } from 'lucide';
 
 createIcons({
@@ -17,6 +19,8 @@ createIcons({
         CalendarDays,
         BookOpenText,
         Apple,
-        LogOut
+        LogOut,
+        Sun,
+        Moon
     }
 });

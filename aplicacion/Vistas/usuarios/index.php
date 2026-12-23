@@ -1,4 +1,4 @@
-<h1 class="text-3xl font-bold text-primary mb-6">
+<h1 class="text-3xl font-bold mb-6">
     <?= htmlspecialchars($titulo) ?>
 </h1>
 

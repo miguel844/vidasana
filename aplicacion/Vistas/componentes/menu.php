@@ -1,9 +1,9 @@
-<aside class="hidden md:flex w-64 bg-white p-4">
+<aside class="hidden md:flex w-64 bg-background-secondary p-4">
 
     <nav class="flex flex-col gap-1">
 
         <a href="<?= htmlspecialchars(url('/panel')) ?>" class="flex items-center gap-3 px-4 py-3 text-primary
-        rounded-md hover:bg-primary/25 transition">
+        rounded-md hover:bg-primary/15 transition">
             <i data-lucide="monitor-activity" class="w-5 h-5"></i>
             <span class="font-bold">Panel principal</span>
         </a>
