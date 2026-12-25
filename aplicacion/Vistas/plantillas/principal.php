@@ -21,18 +21,21 @@
     <script src="<?= htmlspecialchars(recurso('js/app.js')) ?>" defer></script>
 </head>
 
-<body class="bg-fondo-primario text-texto-principal">
-    <div class="min-h-screen container mx-auto flex flex-col px-2 bg-fondo-secundario border-x border-borde">
+<body class="min-h-dvh bg-fondo-primario text-texto-principal">
 
-        <!-- 1. Cargar componente cabecera -->
+    <div class="w-full min-h-dvh container mx-auto flex flex-col
+                px-2 bg-fondo-secundario border border-borde
+                pb-20 md:pb-0">
+
+        <!-- Cargar componente cabecera -->
         <?php require __DIR__ . '/../componentes/cabecera.php'; ?>
 
-        <div class="flex flex-1">
+        <div class="flex flex-1 w-full min-w-0">
 
-            <!-- 2. Cargar componente menú -->
+            <!-- Cargar componente menú -->
             <?php require __DIR__ . '/../componentes/menu.php'; ?>
 
-            <main class="flex-1 p-8 bg-fondo-primario rounded-xl border border-borde">
+            <main class="flex-1 w-0 min-w-0 p-4 md:p-8 bg-fondo-primario rounded-xl border border-borde">
 
                 <?= $contenido ?>
 
@@ -40,10 +43,14 @@
 
         </div>
 
-        <!-- 3. Cargar componente pie -->
+        <!-- Cargar componente pie -->
         <?php require __DIR__ . '/../componentes/pie.php'; ?>
+
+        <!-- Cargar componente menú móvil -->
         <?php require __DIR__ . '/../componentes/menuMovil.php'; ?>
+
     </div>
+
 </body>
 
 </html>

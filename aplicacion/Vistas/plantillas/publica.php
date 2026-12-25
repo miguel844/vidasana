@@ -21,8 +21,10 @@
     <script src="<?= htmlspecialchars(recurso('js/app.js')) ?>" defer></script>
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-fondo-primario text-texto-principal">
-    <?= $contenido ?>
+<body class="min-h-dvh flex items-center justify-center bg-fondo-primario text-texto-principal">
+   
+        <?= $contenido ?>
+    
 </body>
 
 </html>

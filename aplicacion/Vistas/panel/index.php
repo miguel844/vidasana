@@ -1,5 +1,5 @@
 <h1 class="text-3xl font-bold mb-6">
-    Panel principal
+    <?= htmlspecialchars($titulo) ?>
 </h1>
 
 <div class="bg-fondo-secundario p-6 rounded-xl border border-borde">
