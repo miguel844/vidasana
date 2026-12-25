@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="es">
 
 <head>
@@ -18,11 +17,11 @@
     <link rel="apple-touch-icon" sizes="180x180" href="<?= htmlspecialchars(recurso('img/favicon/apple-touch-icon.png')) ?>">
     <link rel="manifest" href="/site.webmanifest">
 
-    <!-- Iconos -->
-    <script src="<?= htmlspecialchars(recurso('js/iconos.js')) ?>" defer></script>
+    <!-- App.js -->
+    <script src="<?= htmlspecialchars(recurso('js/app.js')) ?>" defer></script>
 </head>
 
-<body class="bg-fondo-primario text-texto-principal dark">
+<body class="bg-fondo-primario text-texto-principal">
     <div class="min-h-screen container mx-auto flex flex-col px-2 bg-fondo-secundario border-x border-borde">
 
         <!-- 1. Cargar componente cabecera -->

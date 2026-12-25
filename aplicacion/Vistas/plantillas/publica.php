@@ -16,6 +16,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="<?= htmlspecialchars(recurso('img/favicon/favicon-16x16.png')) ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?= htmlspecialchars(recurso('img/favicon/apple-touch-icon.png')) ?>">
     <link rel="manifest" href="/site.webmanifest">
+
+    <!-- App.js -->
+    <script src="<?= htmlspecialchars(recurso('js/app.js')) ?>" defer></script>
 </head>
 
 <body class="min-h-screen flex items-center justify-center bg-fondo-primario text-texto-principal">

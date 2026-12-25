@@ -10,7 +10,7 @@
             Bienvenido <?= htmlspecialchars($datosUsuario['nombre']) ?>
         </h2>
     <?php endif; ?>
-    <p class="text-texto-muted">
+    <p class="text-texto-principal">
         Desde este panel podrás acceder a las diferentes
         funcionalidades de la aplicación de gestión nutricional.
     </p>

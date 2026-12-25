@@ -4,12 +4,10 @@
             <i data-lucide="monitor-activity" class="w-5 h-5"></i>
         </a>
         
-        <a href="<?= htmlspecialchars(url('/usuarios')) ?>" class="p-3 rounded-md text-white bg-primary">
+        <a href="<?= htmlspecialchars(url('/usuarios')) ?>" class="p-3 rounded-md text-texto-invertido bg-principal">
             <i data-lucide="users" class="w-5 h-5"></i>
         </a>
 
-
-        <!-- Modificar estilo de aqui hacia abajo -->
         <a href="<?= htmlspecialchars(url('/pacientes')) ?>" class="text-principal p-3">
             <i data-lucide="users" class="w-5 h-5"></i>
         </a>

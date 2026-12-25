@@ -1,35 +1,35 @@
 @import "tailwindcss";
-@import "./theme.css";
+@import "./tema.css";
 
 @source "../../aplicacion/Vistas";
 @source "../../publico";
 
-@theme {
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
 
     /* MARCA */
-    --color-principal: var(--color-principal);
-    --color-principal-oscuro: var(--color-principal-oscuro);
-    --color-principal-claro: var(--color-principal-claro);
-    --color-principal-muy-claro: var(--color-principal-muy-claro);
-    
+    --color-principal: var(--principal);
+    --color-principal-oscuro: var(--principal-oscuro);
+    --color-principal-claro: var(--principal-claro);
+    --color-principal-muy-claro: var(--principal-muy-claro);
+
     /* TEXTO */
-    --color-texto-principal: var(--color-texto-principal);
-    --color-texto-muted: var(--color-texto-muted);
-    --color-texto-invertido: var(--color-texto-invertido);
-    
+    --color-texto-principal: var(--texto-principal);
+    --color-texto-muted: var(--texto-muted);
+    --color-texto-invertido: var(--texto-invertido);
+
     /* FONDO */
-    --color-fondo-primario: var(--color-fondo-primario);
-    --color-fondo-secundario: var(--color-fondo-secundario);
-    --color-fondo-superficie: var(--color-fondo-superficie);
-    
+    --color-fondo-primario: var(--fondo-primario);
+    --color-fondo-secundario: var(--fondo-secundario);
+    --color-fondo-superficie: var(--fondo-superficie);
+
     /* BORDE */
-    --color-borde: var(--color-borde);
-
-
+    --color-borde: var(--borde);
 
     /* ESTADO */
-    --color-success: var(--color-success);
-    --color-warning: var(--color-warning);
-    --color-danger: var(--color-danger);
-    --color-info: var(--color-info);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-info: var(--info);
 }

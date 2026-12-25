@@ -13,10 +13,10 @@
   },
   "scripts": {
     "dev": "tailwindcss -i ./recursos/css/app.css -o ./publico/css/app.css --watch",
-    "build": "tailwindcss -i ./recursos/css/app.css -o ./publico/css/app.css --minify",
+    "build:css": "tailwindcss -i ./recursos/css/app.css -o ./publico/css/app.css --minify",
     
-    "build:js": "esbuild recursos/js/iconos.js --bundle --minify --outfile=publico/js/iconos.js",
-    "watch:js": "esbuild recursos/js/iconos.js --bundle --outfile=publico/js/iconos.js --watch"
+    "build:js": "esbuild recursos/js/app.js --bundle --minify --outfile=publico/js/app.js",
+    "watch:js": "esbuild recursos/js/app.js --bundle --outfile=publico/js/app.js --watch"
 
   },
   "dependencies": {

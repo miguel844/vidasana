@@ -1,0 +1,41 @@
+:root {
+    /* MARCA */
+    --principal: #2db393;
+    --principal-oscuro: #1f9e83;
+    --principal-claro: #5ed3b4;
+    --principal-muy-claro: #c8f0e6;
+
+    /* TEXTO */
+    --texto-principal: #0f172a;
+    --texto-muted: #475569;
+    --texto-invertido: #f8fafc;
+
+    /* FONDO */
+    --fondo-primario: #f5fafc;
+    --fondo-secundario: #ffffff;
+    --fondo-superficie: #f1f5f9;
+
+    /* BORDE */
+    --borde: #e5e7eb;
+
+    /* ESTADO */
+    --success: #10b964;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+}
+
+.dark {
+    /* TEXTO */
+    --texto-principal: #f8fafc;
+    --texto-muted: #94a3b8;
+    --texto-invertido: #0f172a;
+
+    /* FONDO */
+    --fondo-primario: #0f1116;
+    --fondo-secundario: #1a1f28;
+    --fondo-superficie: #374151;
+
+    /* BORDE */
+    --borde: #2a2f3a;
+}
