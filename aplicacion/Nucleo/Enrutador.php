@@ -6,24 +6,35 @@ class Enrutador
 {
     private array $rutas = [];
 
-    private function registrar(
-        string $metodo,
-        string $ruta,
-        array $accion
-    ): void {
-        $this->rutas[$metodo][$ruta] = $accion;
+    private function registrar(string $metodo, string $ruta, array $accion, bool $requiereAutenticacion, array $rolesPermitidos): void
+    {
+        $this->rutas[$metodo][$ruta] = [
+            'accion' => $accion,
+            'requiereAutenticacion' => $requiereAutenticacion,
+            'rolesPermitidos' => $rolesPermitidos
+        ];
     }
 
-    public function get(string $ruta, array $accion): void
+    public function get(string $ruta, array $accion, bool $requiereAutenticacion = true, array $rolesPermitidos = []): void
     {
-        // Registrar una ruta GET
-        $this->registrar('GET', $ruta, $accion);
+        $this->registrar(
+            'GET',
+            $ruta,
+            $accion,
+            $requiereAutenticacion,
+            $rolesPermitidos
+        );
     }
 
-    public function post(string $ruta, array $accion): void
+    public function post(string $ruta, array $accion, bool $requiereAutenticacion = true, array $rolesPermitidos = []): void
     {
-        // Registrar una ruta POST
-        $this->registrar('POST', $ruta, $accion);
+        $this->registrar(
+            'POST',
+            $ruta,
+            $accion,
+            $requiereAutenticacion,
+            $rolesPermitidos
+        );
     }
 
     public function ejecutar(string $metodo, string $ruta): void
@@ -42,7 +53,6 @@ class Enrutador
             }
 
             // Comprobar si existen métodos permitidos
-            // En ese caso devolver un error 405
             if (!empty($metodosPermitidos)) {
 
                 http_response_code(405);
@@ -62,10 +72,32 @@ class Enrutador
             return;
         }
 
-        // Recuperar la clase y el método del array
-        $accion = $this->rutas[$metodo][$ruta];
+        // Recuperar la configuración de la ruta
+        $configuracionRuta = $this->rutas[$metodo][$ruta];
 
-        [$clase, $funcion] = $accion;
+        // Comprobar la autenticación
+        if (
+            $configuracionRuta['requiereAutenticacion']
+            && !Autenticacion::estaAutenticado()
+        ) {
+            header('Location: ' . url('/login'), true, 303);
+            return;
+        }
+
+        // Comprobar la autorización
+        if (
+            !empty($configuracionRuta['rolesPermitidos'])
+            && !Autorizacion::tieneAlgunRol($configuracionRuta['rolesPermitidos'])
+        ) {
+            http_response_code(403);
+
+            echo 'Acceso denegado';
+
+            return;
+        }
+
+        // Recuperar la clase y el método del controlador
+        [$clase, $funcion] = $configuracionRuta['accion'];
 
         // Crear una instancia del controlador
         $controlador = new $clase();

@@ -12,7 +12,7 @@ class BaseDatos
     public static function conectar(): PDO
     {
         if (self::$conexion === null) {
-            $config = require __DIR__ . '/../../config/baseDatos.php';
+            $config = require __DIR__ . '/../../configuracion/baseDatos.php';
 
             $dsn = "mysql:host={$config['host']};"
                 . "port={$config['port']};"

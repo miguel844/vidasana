@@ -1,6 +1,6 @@
 <?php
 
-$configuracionMenu = require __DIR__ . '/../../Configuracion/menu.php';
+$configuracionMenu = require __DIR__ . '/../../../configuracion/menu.php';
 
 $rol = $_SESSION['usuario']['rol'] ?? '';
 

@@ -1,6 +1,6 @@
 <?php
 
-$configuracionMenu = require __DIR__ . '/../../Configuracion/menu.php';
+$configuracionMenu = require __DIR__ . '/../../../configuracion/menu.php';
 
 $rol = $_SESSION['usuario']['rol'] ?? '';
 
@@ -19,7 +19,7 @@ $rol = $_SESSION['usuario']['rol'] ?? '';
                   min-w-0 py-3 rounded-lg transition-colors
                   <?= rutaActiva($opcion['ruta'])
                         ? 'bg-principal text-texto-invertido'
-                        : 'text-principal hover:bg-principal-muy-claro' ?>">
+                        : 'text-principal' ?>">
 
             <i data-lucide="<?= htmlspecialchars($opcion['icono']) ?>"
                 class="w-5 h-5"></i>
