@@ -6,7 +6,7 @@ $configuracionMenu = require __DIR__ . '/../../../configuracion/menu.php';
 
 ?>
 
-<nav class="fixed bottom-4 inset-x-2 flex justify-between z-50 md:hidden gap-1 p-2 h-16
+<nav class="fixed max-w-[622px] mx-auto bottom-4 inset-x-2 flex justify-between z-50 md:hidden gap-1 p-2 h-16
             bg-fondo-secundario border border-borde rounded-2xl shadow-lg">
 
     <?php foreach ($configuracionMenu as $opcion): ?>
