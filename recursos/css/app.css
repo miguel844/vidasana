@@ -28,8 +28,8 @@
     --color-borde: var(--borde);
 
     /* ESTADO */
-    --color-success: var(--success);
-    --color-warning: var(--warning);
-    --color-danger: var(--danger);
+    --color-valido: var(--valido);
+    --color-precaucion: var(--precaucion);
+    --color-error: var(--error);
     --color-info: var(--info);
 }

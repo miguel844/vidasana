@@ -32,7 +32,12 @@ INSERT INTO USUARIOS (id_rol, nombre, apellidos, dni, email, password_hash, fech
 
 (3, 'Cristina', 'Paciente2', '27465314L', 'paciente2@gmail.com', '$2y$12$2t.9X/YpWwhugGJr4EINTOzDnrBcO4VqvaY.UPVUlDtqvVyOR.k56', '2026-11-01'),
 
-(3, 'Sergio', 'Paciente3', '78965412E', 'paciente3@gmail.com', '$2y$12$2t.9X/YpWwhugGJr4EINTOzDnrBcO4VqvaY.UPVUlDtqvVyOR.k56', '2026-11-01');
+(3, 'Sergio', 'Paciente3', '78965412E', 'paciente3@gmail.com', '$2y$12$2t.9X/YpWwhugGJr4EINTOzDnrBcO4VqvaY.UPVUlDtqvVyOR.k56', '2026-11-01'),
+
+(3, 'Isabel', 'Paciente4', '98453215E', 'paciente4@gmail.com', '$2y$12$2t.9X/YpWwhugGJr4EINTOzDnrBcO4VqvaY.UPVUlDtqvVyOR.k56', '2026-11-01');
+
+-- Paciente 4 usuario INACTIVO
+UPDATE `USUARIOS` SET `activo` = false WHERE `USUARIOS`.`dni` = '98453215E';
 
 -- NUTRICIONISTAS
 

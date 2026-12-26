@@ -19,9 +19,9 @@
     --borde: #e5e7eb;
 
     /* ESTADO */
-    --success: #10b964;
-    --warning: #f59e0b;
-    --danger: #ef4444;
+    --valido: #10b964;
+    --precaucion: #f59e0b;
+    --error: #ef4444;
     --info: #3b82f6;
 }
 

@@ -11,9 +11,24 @@
     Aplicación de gestión nutricional
     </p>
 
+    <?php if (!empty($error)): ?>
+
+        <div class="flex items-center gap-2 p-3 my-2 rounded-md border border-error bg-error/20 text-error">
+
+            <i data-lucide="circle-exclamation-point"
+                class="w-5 h-5 shrink-0"></i>
+
+            <span>
+                <?= htmlspecialchars($error) ?>
+            </span>
+
+        </div>
+
+    <?php endif; ?>
+
     <form action="<?= htmlspecialchars(url('/login')) ?>"
         method="POST"
-        class="flex flex-col gap-5 mt-6">
+        class="flex flex-col mt-2 gap-5">
 
         <div>
             <label for="email" class="block mb-2 font-medium">
@@ -24,12 +39,10 @@
                 type="email"
                 id="email"
                 name="email"
-                placeholder="ejemplo@ejemplo.com"
+                placeholder="administrador@gmail.com"
                 autocomplete="username"
                 required
-
-                value="administrador@gmail.com"
-                
+                value="<?= htmlspecialchars($emailAnterior ?? 'administrador@gmail.com') ?>"
                 class="w-full rounded-md border border-borde bg-fondo-primario/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 
@@ -45,9 +58,6 @@
                 placeholder="Contraseña"
                 autocomplete="current-password"
                 required
-
-                value="VidaSana123!"
-
                 class="w-full rounded-md border border-borde bg-fondo-primario/50 px-4 py-3 focus:outline-none focus:ring">
         </div>
 

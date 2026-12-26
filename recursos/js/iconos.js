@@ -9,7 +9,12 @@ import {
     Apple,
     LogOut,
     Sun,
-    Moon
+    Moon,
+    ShieldExclamationPoint,
+    FileSearch,
+    CircleExclamationPoint,
+    ServerCrash,
+    House
 } from 'lucide';
 
 export function inicializarIconos() {
@@ -24,7 +29,12 @@ export function inicializarIconos() {
             Apple,
             LogOut,
             Sun,
-            Moon
+            Moon,
+            ShieldExclamationPoint,
+            FileSearch,
+            CircleExclamationPoint,
+            ServerCrash,
+            House
         }
     });
 }

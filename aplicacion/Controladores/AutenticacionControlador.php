@@ -10,8 +10,16 @@ class AutenticacionControlador extends Controlador
     // Método para la vista del login
     public function mostrarLogin(): void
     {
+        $error = $_SESSION['error_login'] ?? null;
+        $emailAnterior = $_SESSION['email_login'] ?? '';
+
+        unset($_SESSION['error_login']);
+        unset($_SESSION['email_login']);
+
         $this->vista('autenticacion/login', [
-            'titulo' => 'Iniciar sesión'
+            'titulo' => 'Iniciar sesión',
+            'error' => $error,
+            'emailAnterior' => $emailAnterior
         ], 'publica');
     }
 
@@ -24,7 +32,7 @@ class AutenticacionControlador extends Controlador
 
         // 2. Comprobar el tipo de datos
         if (!is_string($email) || !is_string($password)) {
-            echo 'Datos no válidos';
+            $this->errorLogin('Datos no validos');
             return;
         }
 
@@ -32,13 +40,13 @@ class AutenticacionControlador extends Controlador
 
         // 3. Comprobar que los campos no estén vacíos
         if ($email === '' || $password === '') {
-            echo 'Datos no válidos';
+            $this->errorLogin('Debes completar todos los campos.', $email);
             return;
         }
 
         // 4. Validar el formato del correo electrónico
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            echo 'Email no válido';
+            $this->errorLogin('El correo electrónico no es válido.', $email);
             return;
         }
 
@@ -50,19 +58,19 @@ class AutenticacionControlador extends Controlador
 
         // 6. Comprobar si existe el usuario
         if ($usuario === false) {
-            echo 'Credenciales incorrectas';
+            $this->errorLogin('Credenciales incorrectas.', $email);
             return;
         }
 
         // 7. Comprobar la contraseña
         if (!password_verify($password, $usuario['password_hash'])) {
-            echo 'Credenciales incorrectas';
+            $this->errorLogin('Credenciales incorrectas.', $email);
             return;
         }
 
         // 8. Comprobar si la cuenta está activa
         if (!(bool) $usuario['activo']) {
-            echo 'Credenciales incorrectas';
+            $this->errorLogin('Credenciales incorrectas.', $email);
             return;
         }
 
@@ -92,5 +100,14 @@ class AutenticacionControlador extends Controlador
         session_destroy();
         // 3. Redirigir al formulario de inicio de sesión
         $this->redirigir('/login');
+    }
+
+
+    private function errorLogin(string $mensaje, string $email = ''): void
+    {
+        $_SESSION['error_login'] = $mensaje;
+        $_SESSION['email_login'] = $email;
+
+        header('Location: ' . url('/login'), true, 303);
     }
 }

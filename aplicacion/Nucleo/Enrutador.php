@@ -2,6 +2,8 @@
 
 namespace Aplicacion\Nucleo;
 
+use Aplicacion\Controladores\ErrorControlador;
+
 class Enrutador
 {
     private array $rutas = [];
@@ -55,19 +57,17 @@ class Enrutador
             // Comprobar si existen métodos permitidos
             if (!empty($metodosPermitidos)) {
 
-                http_response_code(405);
-
                 header('Allow: ' . implode(', ', $metodosPermitidos));
 
-                echo 'Método no permitido';
+                $errorControlador = new ErrorControlador();
+                $errorControlador->mostrar(405);
 
                 return;
             }
 
             // Si no existe la ruta, devolver un error 404
-            http_response_code(404);
-
-            echo 'Página no encontrada';
+            $errorControlador = new ErrorControlador();
+            $errorControlador->mostrar(404);
 
             return;
         }
@@ -76,22 +76,15 @@ class Enrutador
         $configuracionRuta = $this->rutas[$metodo][$ruta];
 
         // Comprobar la autenticación
-        if (
-            $configuracionRuta['requiereAutenticacion']
-            && !Autenticacion::estaAutenticado()
-        ) {
+        if ($configuracionRuta['requiereAutenticacion'] && !Autenticacion::estaAutenticado()) {
             header('Location: ' . url('/login'), true, 303);
             return;
         }
 
         // Comprobar la autorización
-        if (
-            !empty($configuracionRuta['rolesPermitidos'])
-            && !Autorizacion::tieneAlgunRol($configuracionRuta['rolesPermitidos'])
-        ) {
-            http_response_code(403);
-
-            echo 'Acceso denegado';
+        if (!empty($configuracionRuta['rolesPermitidos']) && !Autorizacion::tieneAlgunRol($configuracionRuta['rolesPermitidos'])) {
+            $errorControlador = new ErrorControlador();
+            $errorControlador->mostrar(403);
 
             return;
         }

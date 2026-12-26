@@ -3,6 +3,7 @@
 session_start();
 
 use Aplicacion\Nucleo\Enrutador;
+use Aplicacion\Controladores\ErrorControlador;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
@@ -38,5 +39,17 @@ if ($ruta === '') {
     $ruta = '/';
 }
 
+
 // Ejecutar el enrutador
-$enrutador->ejecutar($metodo, $ruta);
+try {
+    $enrutador->ejecutar($metodo, $ruta);
+
+} catch (\Throwable $error) {
+
+    // Registrar el error en el servidor
+    error_log((string) $error);
+
+    // Mostrar la página de error 500
+    $errorControlador = new ErrorControlador();
+    $errorControlador->mostrar(500);
+}
