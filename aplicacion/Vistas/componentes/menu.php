@@ -1,8 +1,8 @@
 <?php
 
-$configuracionMenu = require __DIR__ . '/../../../configuracion/menu.php';
+use Aplicacion\Nucleo\Autorizacion;
 
-$rol = $_SESSION['usuario']['rol'] ?? '';
+$configuracionMenu = require __DIR__ . '/../../../configuracion/menu.php';
 
 ?>
 
@@ -11,7 +11,7 @@ $rol = $_SESSION['usuario']['rol'] ?? '';
 
         <?php foreach ($configuracionMenu as $opcion): ?>
 
-            <?php if (!in_array($rol, $opcion['roles'], true)) continue; ?>
+            <?php if (!Autorizacion::tieneAlgunRol($opcion['roles'])) continue; ?>
 
             <a href="<?= htmlspecialchars(url($opcion['ruta'])) ?>"
                aria-label="Ir a <?= htmlspecialchars($opcion['nombre']) ?>"
