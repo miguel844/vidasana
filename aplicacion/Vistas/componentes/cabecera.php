@@ -1,3 +1,8 @@
+<?php
+
+use Aplicacion\Nucleo\Csrf;
+
+?>
 <header class="shrink-0 pl-2 py-4 flex justify-between items-center">
 
     <a href="<?= htmlspecialchars(url('/')) ?>" class="flex items-center">
@@ -29,13 +34,22 @@
                     <?= htmlspecialchars($datosUsuario['nombre'] . ' ' . $datosUsuario['apellidos']) ?>
                 </div>
 
-                <button
-                    type="submit"
-                    title="Cerrar sesión"
-                    aria-label="Cerrar sesión"
-                    class="text-red-500 cursor-pointer rounded-sm hover:bg-red-500 hover:text-white transition p-1">
-                    <i data-lucide="log-out"></i>
-                </button>
+                <form action="<?= htmlspecialchars(url('/logout')) ?>" method="POST">
+
+                    <input type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars(Csrf::obtenerToken()) ?>">
+
+                    <!-- Botón de cerrar sesión -->
+
+                    <button
+                        type="submit"
+                        title="Cerrar sesión"
+                        aria-label="Cerrar sesión"
+                        class="text-red-500 cursor-pointer rounded-sm hover:bg-red-500 hover:text-white transition p-1">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </form>
 
             </div>
 

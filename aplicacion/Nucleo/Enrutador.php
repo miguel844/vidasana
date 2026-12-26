@@ -89,6 +89,14 @@ class Enrutador
             return;
         }
 
+        // Comprobar el token CSRF
+        if ($metodo === 'POST' && !Csrf::validarToken($_POST['csrf_token'] ?? null)) {
+            $errorControlador = new ErrorControlador();
+            $errorControlador->mostrar(403);
+
+            return;
+        }
+
         // Recuperar la clase y el método del controlador
         [$clase, $funcion] = $configuracionRuta['accion'];
 

@@ -1,3 +1,8 @@
+<?php
+
+use Aplicacion\Nucleo\Csrf;
+
+?>
 <div class="md:w-md w-xs bg-fondo-secundario p-10 rounded-2xl text-center border border-borde mx-2">
 
     <div class="flex items-center justify-center">
@@ -30,6 +35,11 @@
         method="POST"
         class="flex flex-col mt-2 gap-5">
 
+        <!-- Campo oculto para la generacion de un token de seguridad -->
+        <input type="hidden"
+       name="csrf_token"
+       value="<?= htmlspecialchars(Csrf::obtenerToken()) ?>">
+       
         <div>
             <label for="email" class="block mb-2 font-medium">
                 Correo electrónico

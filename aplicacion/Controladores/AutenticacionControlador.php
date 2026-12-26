@@ -76,6 +76,7 @@ class AutenticacionControlador extends Controlador
 
         // 9. Regenerar el identificador de sesión
         session_regenerate_id(true);
+        unset($_SESSION['csrf_token']);
 
         // 10. Almacenar los datos del usuario en la sesión
         $_SESSION['usuario'] = [
