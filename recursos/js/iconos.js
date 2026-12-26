@@ -2,6 +2,7 @@ import {
     createIcons,
     MonitorActivity,
     Users,
+    User,
     Stethoscope,
     CalendarDays,
     BookOpenText,
@@ -16,6 +17,7 @@ export function inicializarIconos() {
         icons: {
             MonitorActivity,
             Users,
+            User,
             Stethoscope,
             CalendarDays,
             BookOpenText,

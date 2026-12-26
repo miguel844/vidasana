@@ -1,6 +1,6 @@
 <header class="shrink-0 pl-2 py-4 flex justify-between items-center">
 
-    <a href="http://localhost/vidasana/publico/" class="flex items-center">
+    <a href="<?= htmlspecialchars(url('/')) ?>" class="flex items-center">
         <img src="<?= htmlspecialchars(recurso('img/logo/logo.svg')) ?>" alt="Logo de la web">
         <h1 class="text-4xl font-bold text-principal mx-2">
             VidaSana

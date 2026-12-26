@@ -75,7 +75,8 @@ class AutenticacionControlador extends Controlador
             'id_rol' => $usuario['id_rol'],
             'nombre' => $usuario['nombre'],
             'apellidos' => $usuario['apellidos'],
-            'email' => $usuario['email']
+            'email' => $usuario['email'],
+            'rol' => $usuario['rol']
         ];
 
         // 11. Comprobación temporal

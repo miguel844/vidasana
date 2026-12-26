@@ -16,7 +16,8 @@ class Usuario
 
     public function obtenerUsuarios(): array
     {
-        $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS";
+        $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo
+        FROM USUARIOS";
 
         $stmt = $this->db->query($sql);
 
@@ -25,7 +26,9 @@ class Usuario
 
     public function obtenerUsuariosPorId(int $id): array|false
     {
-        $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo FROM USUARIOS WHERE id_usuario=:id";
+        $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo
+                FROM USUARIOS
+                WHERE id_usuario=:id";
 
         $stmt = $this->db->prepare($sql);
 
@@ -38,7 +41,11 @@ class Usuario
 
     public function obtenerUsuariosPorEmail(string $email): array|false
     {
-        $sql = "SELECT id_usuario, id_rol, nombre, apellidos,email,activo,password_hash FROM USUARIOS WHERE email=:email";
+        $sql = "SELECT u.*, r.nombre AS rol
+                FROM usuarios u
+                INNER JOIN roles r ON u.id_rol = r.id_rol
+                WHERE u.email = :email
+                LIMIT 1";
 
         $stmt = $this->db->prepare($sql);
 

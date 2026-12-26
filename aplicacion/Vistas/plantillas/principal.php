@@ -36,7 +36,7 @@
             <?php require __DIR__ . '/../componentes/menu.php'; ?>
 
             <main class="flex-1 w-0 min-w-0 p-4 md:p-8 bg-fondo-primario rounded-xl border border-borde">
-
+                
                 <?= $contenido ?>
 
             </main>
