@@ -17,7 +17,7 @@ class Rol
     public function obtenerPorId(int $idRol): array|false
     {
         $sql = "SELECT id_rol, nombre, id_rol_padre
-                FROM roles
+                FROM ROLES
                 WHERE id_rol = :id_rol";
 
         $stmt = $this->db->prepare($sql);

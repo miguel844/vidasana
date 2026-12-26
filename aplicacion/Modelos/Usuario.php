@@ -42,8 +42,8 @@ class Usuario
     public function obtenerUsuariosPorEmail(string $email): array|false
     {
         $sql = "SELECT u.*, r.nombre AS rol
-                FROM usuarios u
-                INNER JOIN roles r ON u.id_rol = r.id_rol
+                FROM USUARIOS u
+                INNER JOIN ROLES r ON u.id_rol = r.id_rol
                 WHERE u.email = :email
                 LIMIT 1";
 
